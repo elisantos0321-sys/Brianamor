@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff5f5;
+            font-family: sans-serif;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Título superior solicitado */
+        .titulo-superior {
+            position: absolute;
+            top: 40px;
+            color: #d63384;
+            font-size: 1.5rem;
+            font-weight: bold;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .instruccion {
+            color: #d63384;
+            margin-bottom: 20px;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        .abrazo-btn {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            user-select: none;
+            display: inline-block;
+        }
+
+        .abrazo-btn:active {
+            transform: scale(1.5);
+        }
+
+        .mensaje-flotante {
+            position: absolute;
+            color: #ff4d6d;
+            font-weight: bold;
+            pointer-events: none;
+            animation: subir 2.5s ease-out forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-150px); opacity: 0; }
+        }
+
+        .capy-paz {
+            font-size: 18px;
+            margin-top: 30px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="titulo-superior">
+        TE AMO AMOR MIO ACA ESTARE BRIAN..
+    </div>
+
+    <p class="instruccion">Mantené presionado para que te dé un abrazo</p>
+
+    <div class="abrazo-btn" onmousedown="darAbrazo(event)" ontouchstart="darAbrazo(event)">
+        🫂
+    </div>
+
+    <div class="capy-paz">
+        Acá estoy siempre ✨
+    </div>
+
+    <script>
+        function darAbrazo(e) {
+            const frases = [
+                "¡Abrazo fuerte!",
+                "Todo va a estar bien",
+                "Acá estoy",
+                "Te quiero mucho",
+                "Sos increíble",
+                "Respirá profundo ✨",
+                "Acá estoy amor mío te amo Brian"
+            ];
+
+            const span = document.createElement('div');
+            span.className = 'mensaje-flotante';
+            span.innerText = frases[Math.floor(Math.random() * frases.length)];
+
+            const x = e.clientX || (e.touches ? e.touches[0].clientX : window.innerWidth / 2);
+            const y = e.clientY || (e.touches ? e.touches[0].clientY : window.innerHeight / 2);
+            
+            span.style.left = (x - 50) + 'px';
+            span.style.top = (y - 50) + 'px';
+
+            document.body.appendChild(span);
+
+            setTimeout(() => span.remove(), 2500);
+        }
+    </script>
+</body>
+</html>
